@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p website/src/components/TextbookGenerator website/src/components/Layout website/src/components/Common website/src/pages website/src/services website/src/utils website/src/styles)",
+      "Bash(npm install react-dropzone)",
+      "Bash(npm install)",
+      "Bash(npm install react-dropzone react-hook-form)",
+      "Bash(python -m pytest)",
+      "Bash(npm test)",
+      "Bash(npm run)",
+      "Bash(npm run build)",
+      "Bash(pip install -r requirements.txt)",
+      "Bash(python main.py)",
+      "Bash(python -c \"from main import app; print(''App imported successfully'')\")",
+      "Bash(python -c \"from main import app; print(''All imports successful'')\")",
+      "Bash(pip install pytz)",
+      "Bash(python -c \"import datetime; from datetime import datetime; import pytz; print(''DateTime imports work correctly'')\")",
+      "Bash(cat /tmp/claude/tasks/b2d0b71.output)",
+      "Bash(uvicorn main:app --host 0.0.0.0 --port 8000)",
+      "Bash(npm start)",
+      "Bash(cat /tmp/claude/tasks/b4bf860.output)",
+      "Bash(git remote add origin https://github.com/danishnoor/Physical-AI-Humanoid-Robotics-Textbook.git)",
+      "Bash(git add .)",
+      "Bash(git commit -m \"Initial commit: Complete textbook generation platform with backend API and frontend UI\n\n- Backend API with textbook generation, content upload, and export functionality\n- Docusaurus-based frontend with textbook generation UI\n- Fixed all timestamp bugs and import issues\n- Added proper documentation structure\n- Both servers running and operational\")",
+      "Bash(git push -u origin 002-frontend-integration)"
+    ]
+  }
+}

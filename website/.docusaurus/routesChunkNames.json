@@ -1,0 +1,87 @@
+{
+  "/__docusaurus/debug-dcd": {
+    "__comp": "__comp---theme-debug-config-23-a-2ff",
+    "__context": {
+      "plugin": "plugin---docusaurus-debugc-63-d54"
+    }
+  },
+  "/__docusaurus/debug/config-9ad": {
+    "__comp": "__comp---theme-debug-config-23-a-2ff",
+    "__context": {
+      "plugin": "plugin---docusaurus-debugc-63-d54"
+    }
+  },
+  "/__docusaurus/debug/content-cdc": {
+    "__comp": "__comp---theme-debug-contentba-8-ce7",
+    "__context": {
+      "plugin": "plugin---docusaurus-debugc-63-d54"
+    },
+    "allContent": "allContent---docusaurus-debug-content-246-9aa"
+  },
+  "/__docusaurus/debug/globalData-8b7": {
+    "__comp": "__comp---theme-debug-global-dataede-0fa",
+    "__context": {
+      "plugin": "plugin---docusaurus-debugc-63-d54"
+    }
+  },
+  "/__docusaurus/debug/metadata-609": {
+    "__comp": "__comp---theme-debug-site-metadata-68-e-3d4",
+    "__context": {
+      "plugin": "plugin---docusaurus-debugc-63-d54"
+    }
+  },
+  "/__docusaurus/debug/registry-2e5": {
+    "__comp": "__comp---theme-debug-registry-679-501",
+    "__context": {
+      "plugin": "plugin---docusaurus-debugc-63-d54"
+    }
+  },
+  "/__docusaurus/debug/routes-96d": {
+    "__comp": "__comp---theme-debug-routes-946-699",
+    "__context": {
+      "plugin": "plugin---docusaurus-debugc-63-d54"
+    }
+  },
+  "/dashboard-774": {
+    "__comp": "__comp---site-src-pages-dashboard-jsde-3-f66",
+    "__context": {
+      "plugin": "plugin---dashboarda-2-a-bca"
+    },
+    "config": "config---dashboard-5-e-9-f57"
+  },
+  "/textbook-generator-cd2": {
+    "__comp": "__comp---site-src-pages-textbook-generator-js-9-f-6-f29",
+    "__context": {
+      "plugin": "plugin---dashboarda-2-a-bca"
+    },
+    "config": "config---dashboard-5-e-9-f57"
+  },
+  "/docs-db3": {
+    "__comp": "__comp---theme-docs-root-5-e-9-0b6",
+    "__context": {
+      "plugin": "plugin---docsa-1-a-9d5"
+    }
+  },
+  "/docs-193": {
+    "__comp": "__comp---theme-doc-version-roota-7-b-5de",
+    "version": "version---docs-935-398"
+  },
+  "/docs-6a6": {
+    "__comp": "__comp---theme-doc-roota-94-67a"
+  },
+  "/docs/intro-aed": {
+    "__comp": "__comp---theme-doc-item-178-a40",
+    "content": "content---docs-intro-0-e-3-be1"
+  },
+  "/docs/tutorial-basics/create-a-document-c2d": {
+    "__comp": "__comp---theme-doc-item-178-a40",
+    "content": "content---docs-tutorial-basics-create-a-document-1-e-4-078"
+  },
+  "/-c91": {
+    "__comp": "__comp---site-src-pages-index-jsc-4-f-f99",
+    "__context": {
+      "plugin": "plugin---dashboarda-2-a-bca"
+    },
+    "config": "config---dashboard-5-e-9-f57"
+  }
+}

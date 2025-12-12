@@ -1,0 +1,103 @@
+.container {
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+.labelRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.label {
+  font-weight: 600;
+  color: #242526;
+  font-size: 14px;
+}
+
+.percentage {
+  font-weight: 600;
+  color: #25c2a0;
+  font-size: 14px;
+}
+
+.progressBar {
+  width: 100%;
+  height: 20px;
+  background-color: #e0e0e0;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progressFill {
+  height: 100%;
+  background-color: #25c2a0;
+  border-radius: 10px;
+  transition: width 0.3s ease-in-out;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 40px; /* Ensure there's enough space for the text */
+}
+
+.progressText {
+  color: white;
+  font-size: 10px;
+  font-weight: 600;
+  margin-right: 8px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Size variants */
+.small {
+  height: 12px;
+}
+
+.medium {
+  height: 20px;
+}
+
+.large {
+  height: 28px;
+}
+
+/* Color variants */
+.primary {
+  /* Default - already defined above */
+}
+
+.secondary {
+  background-color: #e0e0e0;
+}
+
+.secondary .progressFill {
+  background-color: #6c757d;
+}
+
+.success {
+  background-color: #e0e0e0;
+}
+
+.success .progressFill {
+  background-color: #28a745;
+}
+
+.warning {
+  background-color: #e0e0e0;
+}
+
+.warning .progressFill {
+  background-color: #ffc107;
+  color: #212529;
+}
+
+.danger {
+  background-color: #e0e0e0;
+}
+
+.danger .progressFill {
+  background-color: #fa383e;
+}

@@ -1,0 +1,214 @@
+.progressContainer {
+  width: 100%;
+  padding: 1.5rem;
+}
+
+.progressHeader {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.progressTitle {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0 0 1rem 0;
+  color: #242526;
+}
+
+.statusText {
+  font-size: 1.1rem;
+  margin: 0;
+  color: #666;
+}
+
+.status {
+  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+}
+
+.status.draft {
+  background-color: #e0e0e0;
+  color: #333;
+}
+
+.status.generating {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.status.completed {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.status.failed {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.progressContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.progressBarSection {
+  width: 100%;
+  margin-bottom: 2rem;
+}
+
+.progressDetails {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.currentStep,
+.estimate {
+  margin: 0.5rem 0;
+  font-size: 1rem;
+}
+
+.currentStep strong,
+.estimate strong {
+  color: var(--ifm-color-primary);
+}
+
+.actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+
+.actions .button {
+  min-width: 120px;
+}
+
+.loadingIndicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid var(--ifm-color-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.errorContainer {
+  text-align: center;
+  padding: 2rem;
+}
+
+.errorTitle {
+  color: #721c24;
+  margin-bottom: 1rem;
+}
+
+.errorMessage {
+  color: #721c24;
+  margin-bottom: 1.5rem;
+}
+
+.errorActions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.noData {
+  text-align: center;
+  padding: 2rem;
+}
+
+.failureNotice {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border: 1px solid #f5c6cb;
+  border-radius: 6px;
+  background-color: #f8d7da;
+  color: #721c24;
+  width: 100%;
+  max-width: 600px;
+  text-align: center;
+}
+
+.failureTitle {
+  margin-top: 0;
+  color: #721c24;
+}
+
+.failureMessage {
+  margin-bottom: 1rem;
+}
+
+.failureActions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .progressContainer {
+    padding: 1rem;
+  }
+
+  .progressTitle {
+    font-size: 1.25rem;
+  }
+
+  .statusText {
+    font-size: 1rem;
+  }
+
+  .actions,
+  .errorActions,
+  .failureActions {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .actions .button,
+  .errorActions .button,
+  .failureActions .button {
+    width: 100%;
+    max-width: 250px;
+  }
+
+  .progressDetails {
+    text-align: left;
+  }
+}
+
+/* For smaller mobile screens */
+@media (max-width: 480px) {
+  .progressContainer {
+    padding: 0.75rem;
+  }
+
+  .progressTitle {
+    font-size: 1.1rem;
+  }
+
+  .currentStep,
+  .estimate {
+    font-size: 0.9rem;
+  }
+}

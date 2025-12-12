@@ -1,0 +1,156 @@
+.uploadContainer {
+  width: 100%;
+  margin: 1rem 0;
+}
+
+.uploadArea {
+  border: 2px dashed #ddd;
+  border-radius: 8px;
+  padding: 2rem;
+  text-align: center;
+  transition: all 0.2s ease;
+  background-color: #fafafa;
+  cursor: pointer;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.uploadArea:hover {
+  border-color: #25c2a0;
+  background-color: #f0fdfa;
+}
+
+.uploadAreaActive {
+  border-color: #25c2a0;
+  background-color: rgba(37, 194, 160, 0.05);
+  transform: scale(1.02);
+}
+
+.uploadAreaError {
+  border-color: #fa383e;
+}
+
+.uploadIcon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  color: #ccc;
+}
+
+.uploadText {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+.uploadHint {
+  color: #666;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.errorContainer {
+  margin: 1rem 0;
+  padding: 1rem;
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+  border-radius: 4px;
+}
+
+.errorItem {
+  margin-bottom: 0.5rem;
+}
+
+.errorItem:last-child {
+  margin-bottom: 0;
+}
+
+.fileList {
+  margin: 1.5rem 0;
+  width: 100%;
+}
+
+.fileItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  border: 1px solid #eee;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+  background-color: white;
+  transition: all 0.2s ease;
+}
+
+.fileItem:hover {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.fileInfo {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.fileIcon {
+  margin-right: 0.75rem;
+  font-size: 1.5rem;
+}
+
+.fileDetails {
+  flex: 1;
+}
+
+.fileName {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  word-break: break-all;
+}
+
+.fileMeta {
+  font-size: 0.875rem;
+  color: #666;
+}
+
+.progressContainer {
+  margin: 1.5rem 0;
+}
+
+.uploadActions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .uploadArea {
+    padding: 1.5rem;
+    min-height: 150px;
+  }
+
+  .uploadText {
+    font-size: 1rem;
+  }
+
+  .fileItem {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .uploadActions {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .uploadActions .button {
+    width: 100%;
+    max-width: 300px;
+  }
+}

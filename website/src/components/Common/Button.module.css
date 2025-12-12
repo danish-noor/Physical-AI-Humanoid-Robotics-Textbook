@@ -1,0 +1,122 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Size variants */
+.small {
+  padding: 8px 16px;
+  font-size: 14px;
+  min-height: 32px;
+}
+
+.medium {
+  padding: 12px 24px;
+  font-size: 16px;
+  min-height: 40px;
+}
+
+.large {
+  padding: 16px 32px;
+  font-size: 18px;
+  min-height: 48px;
+}
+
+/* Primary variant */
+.primary {
+  background-color: #25c2a0;
+  color: white;
+  box-shadow: 0 2px 4px rgba(37, 194, 160, 0.3);
+}
+
+.primary:hover:not(.disabled):not(.loading) {
+  background-color: #21af90;
+  box-shadow: 0 4px 8px rgba(37, 194, 160, 0.4);
+}
+
+.primary:active:not(.disabled):not(.loading) {
+  background-color: #1d9b7d;
+  transform: translateY(1px);
+}
+
+/* Secondary variant */
+.secondary {
+  background-color: transparent;
+  color: #25c2a0;
+  border: 2px solid #25c2a0;
+}
+
+.secondary:hover:not(.disabled):not(.loading) {
+  background-color: rgba(37, 194, 160, 0.1);
+}
+
+.secondary:active:not(.disabled):not(.loading) {
+  background-color: rgba(37, 194, 160, 0.2);
+}
+
+/* Danger variant */
+.danger {
+  background-color: #fa383e;
+  color: white;
+  box-shadow: 0 2px 4px rgba(250, 56, 62, 0.3);
+}
+
+.danger:hover:not(.disabled):not(.loading) {
+  background-color: #e62e34;
+  box-shadow: 0 4px 8px rgba(250, 56, 62, 0.4);
+}
+
+.danger:active:not(.disabled):not(.loading) {
+  background-color: #d2262a;
+  transform: translateY(1px);
+}
+
+/* Disabled state */
+.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Loading state */
+.loading {
+  cursor: wait;
+}
+
+.loading .buttonText {
+  opacity: 0.7;
+}
+
+/* Spinner */
+.spinner {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 2px solid transparent;
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-right: 8px;
+}
+
+.loading .spinner {
+  display: inline-block;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

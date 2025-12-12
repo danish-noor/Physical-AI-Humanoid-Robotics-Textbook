@@ -1,0 +1,190 @@
+# Frontend Integration API Contract
+
+## Base URL
+`/api/textbook-generation`
+
+## Authentication
+OAuth 2.0 with social login providers (Google, Microsoft, etc.)
+- Access tokens must be included in Authorization header: `Authorization: Bearer {token}`
+- Refresh tokens for 30-day session persistence
+
+## Endpoints
+
+### POST /textbooks
+**Description**: Create a new textbook generation request
+
+**Request Headers**:
+- `Authorization: Bearer {token}`
+- `Content-Type: application/json`
+
+**Request Body**:
+```json
+{
+  "title": "String (required)",
+  "description": "String (optional)",
+  "source_content_ids": ["UUID (required)"],
+  "parameters": {
+    "target_audience": "Enum (elementary, high_school, university, professional)",
+    "difficulty_level": "Integer (1-5)",
+    "subject_focus": "String (optional)",
+    "estimated_length": "Integer (optional)",
+    "formatting_preferences": "JSON (optional)",
+    "ai_model_preferences": "JSON (optional)"
+  }
+}
+```
+
+**Response (201 Created)**:
+```json
+{
+  "id": "UUID",
+  "title": "String",
+  "description": "String",
+  "status": "Enum (draft, generating, completed, failed)",
+  "created_at": "DateTime",
+  "updated_at": "DateTime"
+}
+```
+
+**Validation**:
+- Title must not be empty
+- Source content IDs must exist
+- Difficulty level must be between 1 and 5
+
+---
+
+### GET /textbooks/{id}
+**Description**: Get textbook details by ID
+
+**Request Headers**:
+- `Authorization: Bearer {token}`
+
+**Path Parameters**:
+- `id`: UUID (required)
+
+**Response (200 OK)**:
+```json
+{
+  "id": "UUID",
+  "title": "String",
+  "description": "String",
+  "status": "Enum (draft, generating, completed, failed)",
+  "generated_content_url": "String (nullable)",
+  "export_formats": ["String"],
+  "created_at": "DateTime",
+  "updated_at": "DateTime"
+}
+```
+
+---
+
+### POST /textbooks/{id}/export
+**Description**: Export textbook in specified format
+
+**Request Headers**:
+- `Authorization: Bearer {token}`
+- `Content-Type: application/json`
+
+**Path Parameters**:
+- `id`: UUID (required)
+
+**Request Body**:
+```json
+{
+  "format": "Enum (PDF, HTML, EPUB) (required)"
+}
+```
+
+**Response (200 OK)**:
+```json
+{
+  "export_id": "String",
+  "status": "Enum (pending, processing, completed, failed)",
+  "download_url": "String (nullable)",
+  "format": "String",
+  "file_size": "Integer (nullable)",
+  "expires_at": "DateTime (nullable)"
+}
+```
+
+---
+
+### POST /source-content/upload
+**Description**: Upload source content for textbook generation
+
+**Request Headers**:
+- `Authorization: Bearer {token}`
+
+**Request Body (multipart/form-data)**:
+- `file`: File (required, max 10MB)
+- `description`: String (optional)
+
+**Response (201 Created)**:
+```json
+{
+  "id": "UUID",
+  "filename": "String",
+  "content_type": "String",
+  "description": "String",
+  "created_at": "DateTime"
+}
+```
+
+---
+
+### GET /textbooks/{id}/progress
+**Description**: Get progress of textbook generation
+
+**Request Headers**:
+- `Authorization: Bearer {token}`
+
+**Path Parameters**:
+- `id`: UUID (required)
+
+**Response (200 OK)**:
+```json
+{
+  "status": "Enum (draft, generating, completed, failed)",
+  "progress_percentage": "Integer (0-100)",
+  "current_step": "String",
+  "estimated_completion": "DateTime (nullable)"
+}
+```
+
+---
+
+### GET /export/{export_id}/status
+**Description**: Get status of an export operation
+
+**Request Headers**:
+- `Authorization: Bearer {token}`
+
+**Path Parameters**:
+- `export_id`: String (required)
+
+**Response (200 OK)**:
+```json
+{
+  "export_id": "String",
+  "status": "Enum (pending, processing, completed, failed)",
+  "progress_percentage": "Integer (0-100)",
+  "current_step": "String",
+  "result_path": "String (nullable)",
+  "error_message": "String (nullable)"
+}
+```
+
+---
+
+### GET /export/{export_id}/download
+**Description**: Download the exported file
+
+**Request Headers**:
+- `Authorization: Bearer {token}`
+
+**Path Parameters**:
+- `export_id`: String (required)
+
+**Response (200 OK)**:
+- Binary file content with appropriate Content-Type header
+- Content-Disposition header with filename
